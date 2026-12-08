@@ -7,6 +7,9 @@
   var $ = function (id) { return document.getElementById(id); };
   var btn = $('rx-submit'), errBox = $('rx-error');
   var intent = 'demo', plan = '';
+  var rxCfg = window.RX_CONFIG || {};
+  var orgWord = typeof rxCfg.orgWord === 'string' && rxCfg.orgWord ? rxCfg.orgWord : 'brokerage';
+  var siteExample = typeof rxCfg.siteExample === 'string' && rxCfg.siteExample ? rxCfg.siteExample : 'yourbrokerage.com';
   var COPY = {
     demo: {
       eyebrow: 'Free demo', title: 'Get my demo call',
@@ -15,7 +18,7 @@
     },
     trial: {
       eyebrow: 'Free trial', title: 'Start your free trial',
-      intro: 'Tell us your brokerage and website. We build your agent from your own site, it calls your mobile for a demo in a few minutes, and we set up your 7-day free trial.',
+      intro: 'Tell us your ' + orgWord + ' and website. We build your agent from your own site, it calls your mobile for a demo in a few minutes, and we set up your 7-day free trial.',
       submit: 'Start free trial', subject: '[Receptionist trial request]', type: 'receptionist_trial_request'
     }
   };
@@ -79,8 +82,8 @@
   function validate() {
     var ok = true, first = null;
     function chk(id, msg) { if (!setErr(id, msg)) { ok = false; if (!first) first = $(id); } }
-    chk('rx-brokerage', $('rx-brokerage').value.trim() ? '' : 'Please enter your brokerage name.');
-    chk('rx-website', normUrl($('rx-website').value) ? '' : 'Please enter your website, like yourbrokerage.com.');
+    chk('rx-brokerage', $('rx-brokerage').value.trim() ? '' : 'Please enter your ' + orgWord + ' name.');
+    chk('rx-website', normUrl($('rx-website').value) ? '' : 'Please enter your website, like ' + siteExample + '.');
     chk('rx-name', $('rx-name').value.trim() ? '' : 'Please enter your name.');
     chk('rx-email', /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test($('rx-email').value.trim()) ? '' : 'Please enter a valid email address.');
     chk('rx-phone', toE164($('rx-phone').value) ? '' : 'Please enter a US mobile number, like (516) 555-0123.');
