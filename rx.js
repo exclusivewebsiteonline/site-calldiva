@@ -138,7 +138,7 @@
       var t = $('rx-thanks'); if (t) t.focus();
     }).catch(function () {
       btn.disabled = false; btn.textContent = COPY[intent].submit;
-      errBox.innerHTML = 'Sorry, that didn&rsquo;t go through. Please try again, or email <a href="mailto:hello@exclusivewebsite.online?subject=Receptionist%20demo">hello@exclusivewebsite.online</a>.';
+      errBox.innerHTML = 'Sorry, that didn&rsquo;t go through. Please try again, or email <a href="mailto:calldivasupport@exclusivewebsite.online?subject=Receptionist%20demo">calldivasupport@exclusivewebsite.online</a>.';
       errBox.hidden = false;
     });
   });
